@@ -1,0 +1,1073 @@
+﻿<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Урок 15: Компютърно моделиране с Python — 7. клас</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --sky: #0369a1;
+      --sky-light: #e0f2fe;
+      --emerald: #047857;
+      --emerald-bg: #ecfdf5;
+      --rose: #be123c;
+      --rose-bg: #fff1f2;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    code, pre, textarea.code {
+      font-family: "Consolas", "Courier New", monospace;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--text);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--sky);
+      border-bottom-color: var(--sky);
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .slide-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .step-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .step-btn.active {
+      background: var(--sky);
+      color: #fff;
+      border-color: var(--sky);
+    }
+    h1 { font-size: 26px; margin: 4px 0 8px; }
+    h2 { font-size: 18px; margin: 0 0 10px; }
+    .meta { font-size: 12px; color: var(--sky); font-weight: 600; }
+    .subtitle { color: var(--muted); font-size: 15px; margin: 0 0 20px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .fact-btn {
+      text-align: left;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .fact-btn:hover { background: #e2e8f0; }
+    .fact-btn.active {
+      background: #f0f9ff;
+      border-color: var(--sky);
+    }
+    .fact-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sky);
+      margin-bottom: 4px;
+    }
+    .fact-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .progress-track {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 60%;
+      background: #0284c7;
+    }
+    .logo-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .logo-old {
+      background: #0f172a;
+      color: #ffffff;
+      border: 2px dashed #64748b;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      font-family: "Consolas", monospace;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 4px;
+    }
+    .logo-new {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 8px 0;
+    }
+    .box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .code-block {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .console-out {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #a7f3d0;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      font-family: "Consolas", monospace;
+      font-weight: 700;
+    }
+    .console-err {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #fecdd3;
+      background: var(--rose-bg);
+      color: var(--rose);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .warn-box {
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #fde68a;
+      background: var(--amber-bg);
+      color: #78350f;
+      font-size: 14px;
+    }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+    }
+    textarea.code {
+      background: #0f172a;
+      color: #f8fafc;
+      border: none;
+      min-height: 190px;
+      padding: 14px;
+      line-height: 1.5;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--surface-muted); }
+    .btn-primary {
+      background: var(--sky);
+      border-color: var(--sky);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #075985; }
+    .btn-green {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+    .btn-green:hover { background: #065f46; }
+    .slide-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .hidden { display: none !important; }
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .quiz-opt.ok { background: var(--emerald-bg); border-color: var(--emerald); color: #064e3b; font-weight: 600; }
+    .quiz-opt.bad { background: var(--rose-bg); border-color: var(--rose); color: #881337; }
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">Python · Урок 15 (7. клас)</div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchView('slides', this)">Слайдове</button>
+        <button class="tab-btn" onclick="switchView('sandbox', this)">Симулатор</button>
+        <button class="tab-btn" onclick="switchView('quiz', this)">Тест</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- VIEW 1: SLIDES -->
+    <section id="view-slides">
+      <div class="slide-pills" id="slide-stepper"></div>
+      <div class="card">
+        <div class="meta" id="slide-meta"></div>
+        <h1 id="slide-title"></h1>
+        <p class="subtitle" id="slide-subtitle"></p>
+        <div id="slide-body"></div>
+        <div class="slide-footer">
+          <button class="btn" id="btn-prev" onclick="changeSlide(-1)">← Назад</button>
+          <span id="slide-counter" style="font-size:13px;color:#475569;font-weight:600;"></span>
+          <button class="btn btn-primary" id="btn-next" onclick="changeSlide(1)">Напред →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: SANDBOX -->
+    <section id="view-sandbox" class="hidden">
+      <div class="card">
+        <h2>Симулатор на Python код (офлайн)</h2>
+        <p class="subtitle">Напиши код с print(), променливи, input(), int(), float() и if/else и натисни „Изпълни“.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;" id="sb-presets">
+          <button class="btn btn-primary" data-preset="print" onclick="loadPreset('print', this)">Пример print()</button>
+          <button class="btn" data-preset="input" onclick="loadPreset('input', this)">Пример int(input())</button>
+          <button class="btn" data-preset="cactus" onclick="loadPreset('cactus', this)">Пример парола "cactus"</button>
+          <button class="btn" data-preset="even" onclick="loadPreset('even', this)">Задача: Четно / Нечетно</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>Python код:</label>
+            <textarea id="sb-code" class="code">print("Здравей свят!")
+print(45)
+print("Здравей", "свят!")</textarea>
+            <div style="margin-top:10px;">
+              <label>Входни данни за input() (по една стойност на ред):</label>
+              <textarea id="sb-inputs" rows="3"></textarea>
+            </div>
+            <div style="margin-top:12px;">
+              <button class="btn btn-green" onclick="runSandbox()">▶ Изпълни кода</button>
+            </div>
+          </div>
+          <div>
+            <label>Конзола (изход):</label>
+            <div id="sb-output" class="box" style="min-height:170px;font-family:Consolas,monospace;font-size:14px;"></div>
+            <div style="margin-top:14px;">
+              <label>Променливи в паметта:</label>
+              <div id="sb-vars" class="box" style="font-family:Consolas,monospace;font-size:13px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: QUIZ -->
+    <section id="view-quiz" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+          <div>
+            <h2 style="margin:0;">Бърз тест за преговор (6 въпроса)</h2>
+            <p class="subtitle" style="margin:4px 0 0;">Избери отговор за всеки въпрос, за да видиш обяснение.</p>
+          </div>
+          <div id="quiz-score" style="font-weight:700;color:#0369a1;">Резултат: 0 / 6</div>
+        </div>
+        <div id="quiz-container" class="grid-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Компютърно моделиране с Python · 7. клас · Урок 15 (стр. 38–39)</span>
+    <span>Офлайн версия — работи директно в браузъра без интернет</span>
+  </footer>
+
+  <script>
+    const FACTS = [{"id":"monty","yearOrTag":"Произход на името","headline":"„Летящият цирк на Монти Пайтън“","body":"Името Python няма нищо общо със змията питон. Създателят Гуидо ван Росум го кръщава на популярното британско комедийно шоу от 70-те години на миналия век.","highlightMetric":"1970-те · Комедийно шоу"},{"id":"google","yearOrTag":"Индустрия","headline":"Официален език в Google и YouTube","body":"Python е един от официалните езици за програмиране на Google. Той е лесен за четене и писане, но изключително мощен дори при огромни проекти като YouTube.","highlightMetric":"Google · YouTube"},{"id":"uk-schools","yearOrTag":"Образование · 2015 г.","headline":"По-популярен от френския език","body":"През 2015 г. Python изпреварва френския като най-популярен език в началните училища във Великобритания — 60% от родителите предпочитат децата им да учат Python.","highlightMetric":"60% от родителите"}];
+    const QUIZ = [{"id":"q1","question":"Кое от следните имена на променлива е НЕВАЛИДНО в Python?","options":["_score","age2","2age","Fruit"],"correctIndex":2,"explanation":"Името на променлива в Python не може да започва с цифра. Разрешени са само буква или долна черта (_) в началото."},{"id":"q2","question":"Какво ще изведе на екрана следният код, ако потребителят въведе 4 и 5?","codeSnippet":"a = input()\nb = input()\nprint(a + b)","options":["9","45","4 5","Грешка"],"correctIndex":1,"explanation":"Командата input() винаги връща текст! За текст операцията \"+\" означава долепяне: \"4\" + \"5\" дава \"45\". За събиране на числа е нужно int(input())."},{"id":"q3","question":"Каква е разликата между \"=\" и \"==\" в Python?","options":["Няма разлика, работят еднакво","\"=\" е за сравнение, а \"==\" за присвояване","\"=\" присвоява стойност на променлива, а \"==\" проверява дали две стойности са равни","\"==\" работи само с текст, а \"=\" само с числа"],"correctIndex":2,"explanation":"Единичното \"=\" записва стойност в променлива (например x = 12), а двойното \"==\" сравнява лявата и дясната част и връща True или False."},{"id":"q4","question":"Какво е задължително след условието в командата if?","options":["Точка и запетая (;) и скоби {}","Двоеточие (:) и равномерен отстъп на блока от команди","Само нов ред без отстъп","Дума then след условието"],"correctIndex":1,"explanation":"В Python двоеточието (:) бележи начало на блок от команди, а равномерният отстъп показва кои команди се изпълняват при вярно условие."},{"id":"q5","question":"Какви стойности може да има булевият тип (boolean)?","options":["Само 0 и 100","Всеки текст в кавички","Само True (истина) или False (лъжа)","Само цели числа"],"correctIndex":2,"explanation":"Всяко условие в Python се свежда до булева стойност: True (истина) или False (лъжа)."},{"id":"q6","question":"Кой оператор проверява дали две стойности са РАЗЛИЧНИ?","options":["<>","!=","==","=/="],"correctIndex":1,"explanation":"Знакът \"!=\" в Python се превежда като „различно“ (например x != 0 е True, ако x не е 0)."}];
+    let activeFactIdx = 0;
+
+    function selectFact(idx) {
+      activeFactIdx = idx;
+      renderFactPanel();
+    }
+
+    function renderFactPanel() {
+      const container = document.getElementById('facts-area');
+      if (!container) return;
+      const fact = FACTS[activeFactIdx] || FACTS[0];
+      const buttonsHtml = FACTS.map((f, idx) =>
+        '<button type="button" class="fact-btn ' + (idx === activeFactIdx ? 'active' : '') + '" onclick="selectFact(' + idx + ')">' +
+          '<div class="fact-tag">' + f.yearOrTag + '</div>' +
+          '<div class="fact-title">' + f.headline + '</div>' +
+        '</button>'
+      ).join('');
+
+      const chartHtml = fact.id === 'uk-schools'
+        ? '<div style="margin-top:14px;padding-top:12px;border-top:1px solid #cbd5e1;">' +
+            '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;">' +
+              '<span>Предпочитание за Python (Великобритания, 2015)</span>' +
+              '<span style="color:#0369a1;">60%</span>' +
+            '</div>' +
+            '<div class="progress-track"><div class="progress-fill"></div></div>' +
+            '<div style="display:flex;justify-content:space-between;font-size:12px;color:#475569;">' +
+              '<span>60% Python</span><span>40% Друг чужд език (напр. френски)</span>' +
+            '</div>' +
+          '</div>'
+        : '';
+
+      container.innerHTML =
+        '<div class="facts-grid">' + buttonsHtml + '</div>' +
+        '<div class="box">' +
+          '<div style="font-size:12px;color:#475569;font-weight:600;margin-bottom:4px;">' + fact.highlightMetric + '</div>' +
+          '<h2 style="margin-bottom:8px;">' + fact.headline + '</h2>' +
+          '<p style="margin:0;color:#334155;font-size:15px;">' + fact.body + '</p>' +
+          chartHtml +
+        '</div>';
+    }
+
+    const SLIDES = [
+      {
+        num: "01", short: "Въведение", meta: "Стр. 38 · Любопитно",
+        title: "Любопитно за езика Python",
+        sub: "От комедийното шоу на Монти Пайтън до класните стаи и световните технологии.",
+        render: function() {
+          return '<div class="grid-2">' +
+            '<div>' +
+              '<div style="font-size:14px;font-weight:700;margin-bottom:10px;">Избери факт от рубриката „Любопитно“ (стр. 38):</div>' +
+              '<div id="facts-area"></div>' +
+            '</div>' +
+            '<div class="box">' +
+              '<h2>Еволюция на логото на Python</h2>' +
+              '<p style="font-size:12px;color:#475569;margin-top:0;">Илюстрация от стр. 38 на учебника</p>' +
+              '<div class="logo-card">' +
+                '<div style="font-size:12px;color:#475569;margin-bottom:8px;">Логото на Python от 1990 – 2006</div>' +
+                '<div class="logo-old">python</div>' +
+              '</div>' +
+              '<div class="logo-card">' +
+                '<div style="font-size:12px;color:#475569;margin-bottom:8px;">Логото на Python днес (след 2006)</div>' +
+                '<div class="logo-new">' +
+                  '<svg width="44" height="44" viewBox="0 0 110 110" aria-label="Символ на Python">' +
+                    '<path d="M53.8 10.2c-22.2 0-20.8 9.6-20.8 9.6l.03 10h21.2v3H24.6S10 31.1 10 53.7c0 22.6 12.7 21.8 12.7 21.8h7.6V65s-.4-12.7 12.5-12.7h21.5s12.1.2 12.1-11.7V21.5s1.8-11.3-22.6-11.3zm-11.7 6.5c2.2 0 3.9 1.7 3.9 3.9 0 2.2-1.7 3.9-3.9 3.9-2.2 0-3.9-1.7-3.9-3.9 0-2.2 1.7-3.9 3.9-3.9z" fill="#3776AB"/>' +
+                    '<path d="M56.2 99.8c22.2 0 20.8-9.6 20.8-9.6l-.03-10H55.8v-3h29.6S100 78.9 100 56.3c0-22.6-12.7-21.8-12.7-21.8h-7.6V45s.4 12.7-12.5 12.7H45.7S33.6 57.5 33.6 69.4v19.1s-1.8 11.3 22.6 11.3zm11.7-6.5c-2.2 0-3.9-1.7-3.9-3.9 0-2.2 1.7-3.9 3.9-3.9 2.2 0 3.9 1.7 3.9 3.9 0 2.2-1.7 3.9-3.9 3.9z" fill="#FFD43B"/>' +
+                  '</svg>' +
+                  '<span style="font-size:26px;font-weight:600;color:#334155;">python</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }
+      },
+      {
+        num: "02", short: "print()", meta: "Стр. 38 · Извеждане на данни",
+        title: "Извеждане на данни с print()",
+        sub: "Командата print() извежда текст (в кавички), числа или няколко стойности, разделени със запетая.",
+        render: function() {
+          return '<div class="grid-2">' +
+            '<div class="box">' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">' +
+                '<button class="btn" onclick="setPrintExample(\'Здравей свят!\', \'\')">print("Здравей свят!")</button>' +
+                '<button class="btn" onclick="setPrintExample(\'45\', \'\')">print(45)</button>' +
+                '<button class="btn" onclick="setPrintExample(\'Здравей\', \'свят!\')">print("Здравей", "свят!")</button>' +
+              '</div>' +
+              '<label>Стойност 1:</label>' +
+              '<input type="text" id="p1" value="Здравей" oninput="updatePrintDemo()" />' +
+              '<label style="margin-top:10px;">Стойност 2 (по избор):</label>' +
+              '<input type="text" id="p2" value="свят!" oninput="updatePrintDemo()" />' +
+              '<div style="margin-top:12px;"><button class="btn btn-green" onclick="updatePrintDemo()">▶ Изпълни print()</button></div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="code-block" id="p-code">print("Здравей", "свят!")</div>' +
+              '<div class="console-out" id="p-out">Изход: Здравей свят!</div>' +
+            '</div>' +
+          '</div>';
+        }
+      },
+      {
+        num: "03", short: "Променливи", meta: "Стр. 38 · Променливи и Задача 1",
+        title: "Променливи и правила за именуване",
+        sub: "Променливата съхранява данни в паметта. Провери кои имена са валидни!",
+        render: function() {
+          return '<div class="grid-2">' +
+            '<div class="warn-box">' +
+              '<strong>4 правила за име на променлива:</strong><br/>' +
+              '1. Започва само с буква или <code>_</code>.<br/>' +
+              '2. След първия символ може да има цифри.<br/>' +
+              '3. Главните и малките букви се различават (<code>Fruit</code> ≠ <code>fruit</code>).<br/>' +
+              '4. Не може да е ключова дума (<code>def, else, if, for, class, pass</code>).' +
+            '</div>' +
+            '<div class="box">' +
+              '<label>Тествай име на променлива:</label>' +
+              '<input type="text" id="v-test" value="name1" oninput="checkVarDemo()" />' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
+                '<button class="btn" onclick="setVarTest(\'name1\')">name1</button>' +
+                '<button class="btn" onclick="setVarTest(\'_score\')">_score</button>' +
+                '<button class="btn" onclick="setVarTest(\'Fruit\')">Fruit</button>' +
+                '<button class="btn" onclick="setVarTest(\'1name\')">1name</button>' +
+                '<button class="btn" onclick="setVarTest(\'my-var\')">my-var</button>' +
+                '<button class="btn" onclick="setVarTest(\'else\')">else</button>' +
+              '</div>' +
+              '<div id="v-result" class="console-out" style="margin-top:12px;"></div>' +
+            '</div>' +
+          '</div>';
+        }
+      },
+      {
+        num: "04", short: "input()", meta: "Стр. 38 · Въвеждане на данни",
+        title: "Въвеждане с input(), int() и float()",
+        sub: "Всичко въведено с input() е текст! За математика го преобразуваме с int() или float().",
+        render: function() {
+          return '<div class="grid-2">' +
+            '<div class="box">' +
+              '<label>Въведи a:</label>' +
+              '<input type="text" id="in-a" value="5" oninput="updateInputDemo()" />' +
+              '<label style="margin-top:10px;">Въведи b:</label>' +
+              '<input type="text" id="in-b" value="3" oninput="updateInputDemo()" />' +
+              '<label style="margin-top:10px;">Режим:</label>' +
+              '<select id="in-mode" onchange="updateInputDemo()">' +
+                '<option value="str">input() — текст (долепяне)</option>' +
+                '<option value="int">int(input()) — цяло число</option>' +
+                '<option value="float">float(input()) — дробно число</option>' +
+              '</select>' +
+              '<div style="margin-top:12px;"><button class="btn btn-green" onclick="updateInputDemo()">▶ Изпълни</button></div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="code-block" id="in-code"></div>' +
+              '<div id="in-out" class="console-out"></div>' +
+            '</div>' +
+          '</div>';
+        }
+      },
+      {
+        num: "05", short: "if и отстъп", meta: "Стр. 39 · Условна конструкция",
+        title: "Условна конструкция if и отстъп",
+        sub: "Двоеточието (:) и равномерният отстъп са задължителни след условието на if.",
+        render: function() {
+          return '<div class="grid-2">' +
+            '<div class="box">' +
+              '<label>Стойност на x: <strong id="if-x-val">14</strong></label>' +
+              '<input type="range" min="-5" max="25" value="14" id="if-slider" style="width:100%;" oninput="updateIfDemo()" />' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
+                '<button class="btn" onclick="setIfX(-2)">x = -2</button>' +
+                '<button class="btn" onclick="setIfX(10)">x = 10</button>' +
+                '<button class="btn" onclick="setIfX(11)">x = 11</button>' +
+                '<button class="btn" onclick="setIfX(20)">x = 20</button>' +
+              '</div>' +
+              '<div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap;">' +
+                '<label style="display:inline-flex;align-items:center;gap:6px;"><input type="checkbox" id="chk-colon" checked onchange="updateIfDemo()" /> Двоеточие (:)</label>' +
+                '<label style="display:inline-flex;align-items:center;gap:6px;"><input type="checkbox" id="chk-indent" checked onchange="updateIfDemo()" /> Отстъп (4 интервала)</label>' +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="code-block" id="if-code"></div>' +
+              '<div id="if-out" class="console-out"></div>' +
+            '</div>' +
+          '</div>';
+        }
+      },
+      {
+        num: "06", short: "Булев тип и else", meta: "Стр. 39 · Сравнения и else",
+        title: "Сравнения, True/False и if / else",
+        sub: "Операторът = присвоява стойност, == сравнява, а != означава „различно“.",
+        render: function() {
+          return '<div class="grid-2">' +
+            '<div class="box">' +
+              '<label>Име (name):</label>' +
+              '<input type="text" id="g-name" value="Елена" oninput="updateGateDemo()" />' +
+              '<label style="margin-top:10px;">Парола (password):</label>' +
+              '<input type="text" id="g-pass" value="cactus" oninput="updateGateDemo()" />' +
+              '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">' +
+                '<button class="btn" onclick="document.getElementById(\'g-pass\').value=\'cactus\';updateGateDemo()">Парола: cactus</button>' +
+                '<button class="btn" onclick="document.getElementById(\'g-pass\').value=\'1234\';updateGateDemo()">Парола: 1234</button>' +
+                '<button class="btn btn-green" onclick="updateGateDemo()">▶ Провери</button>' +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="code-block">if password == "cactus":\n    print("Здравей", name)\nelse:\n    print("Грешна парола")</div>' +
+              '<div id="g-out" class="console-out">Изход: Здравей Елена</div>' +
+            '</div>' +
+          '</div>';
+        }
+      }
+    ];
+
+    let curSlide = 0;
+    const quizPicked = {};
+
+    function switchView(name, btn) {
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('view-' + name).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function renderSlides() {
+      const stepper = document.getElementById('slide-stepper');
+      stepper.innerHTML = SLIDES.map((s, i) =>
+        '<button class="step-btn ' + (i === curSlide ? 'active' : '') + '" onclick="goSlide(' + i + ')">' + s.num + '. ' + s.short + '</button>'
+      ).join('');
+      const s = SLIDES[curSlide];
+      document.getElementById('slide-meta').textContent = s.meta;
+      document.getElementById('slide-title').textContent = s.num + '. ' + s.title;
+      document.getElementById('slide-subtitle').textContent = s.sub;
+      document.getElementById('slide-body').innerHTML = s.render();
+      document.getElementById('slide-counter').textContent = 'Слайд ' + (curSlide + 1) + ' от ' + SLIDES.length;
+      document.getElementById('btn-prev').disabled = curSlide === 0;
+      document.getElementById('btn-next').disabled = curSlide === SLIDES.length - 1;
+      if (curSlide === 0) renderFactPanel();
+      if (curSlide === 1) updatePrintDemo();
+      if (curSlide === 2) checkVarDemo();
+      if (curSlide === 3) updateInputDemo();
+      if (curSlide === 4) updateIfDemo();
+      if (curSlide === 5) updateGateDemo();
+    }
+
+    function goSlide(i) { curSlide = i; renderSlides(); }
+    function changeSlide(d) { curSlide = Math.max(0, Math.min(SLIDES.length - 1, curSlide + d)); renderSlides(); }
+
+    function setPrintExample(v1, v2) {
+      document.getElementById('p1').value = v1;
+      document.getElementById('p2').value = v2;
+      updatePrintDemo();
+    }
+
+    function updatePrintDemo() {
+      const a = document.getElementById('p1')?.value ?? '';
+      const b = document.getElementById('p2')?.value ?? '';
+      const fmt = (v) => (/^-?\d+(\.\d+)?$/.test(v.trim()) ? v.trim() : '"' + v + '"');
+      if (b.trim() === '') {
+        document.getElementById('p-code').textContent = 'print(' + fmt(a) + ')';
+        document.getElementById('p-out').textContent = 'Изход: ' + a;
+      } else {
+        document.getElementById('p-code').textContent = 'print(' + fmt(a) + ', ' + fmt(b) + ')';
+        document.getElementById('p-out').textContent = 'Изход: ' + a + ' ' + b;
+      }
+    }
+
+    const KEYWORDS = new Set(['False','None','True','and','as','assert','break','class','continue','def','del','elif','else','except','finally','for','from','global','if','import','in','is','lambda','not','or','pass','raise','return','try','while','with','yield']);
+    function setVarTest(v) { document.getElementById('v-test').value = v; checkVarDemo(); }
+    function checkVarDemo() {
+      const val = (document.getElementById('v-test')?.value || '').trim();
+      const box = document.getElementById('v-result');
+      if (!box) return;
+      let err = '';
+      if (!val) err = 'Името не може да е празно.';
+      else if (!/^[A-Za-z_]/.test(val)) err = 'Името трябва да започва с буква или "_".';
+      else if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(val)) err = 'Позволени са само букви, цифри и "_".';
+      else if (KEYWORDS.has(val)) err = '"' + val + '" е ключова дума в Python.';
+      box.className = err ? 'console-err' : 'console-out';
+      box.textContent = err ? 'НЕВАЛИДНО: ' + err : 'ВАЛИДНО: "' + val + '" може да се използва!';
+    }
+
+    function updateInputDemo() {
+      const a = document.getElementById('in-a')?.value ?? '';
+      const b = document.getElementById('in-b')?.value ?? '';
+      const mode = document.getElementById('in-mode')?.value ?? 'str';
+      const codeEl = document.getElementById('in-code');
+      const outEl = document.getElementById('in-out');
+      if (!codeEl || !outEl) return;
+      if (mode === 'str') {
+        codeEl.textContent = 'a = input()\nb = input()\nprint(a + b)';
+        outEl.className = 'warn-box';
+        outEl.style.marginTop = '10px';
+        outEl.textContent = 'Резултат (долепяне на текст): "' + a + b + '"';
+      } else if (mode === 'int') {
+        codeEl.textContent = 'a = int(input())\nb = int(input())\nprint(a + b)';
+        const ok = /^[+-]?\d+$/.test(a.trim()) && /^[+-]?\d+$/.test(b.trim());
+        outEl.className = ok ? 'console-out' : 'console-err';
+        outEl.textContent = ok ? 'Резултат (цяло число): ' + (parseInt(a, 10) + parseInt(b, 10)) : 'Грешка: въведи цели числа!';
+      } else {
+        codeEl.textContent = 'a = float(input())\nb = float(input())\nprint(a + b)';
+        const fa = parseFloat(a.replace(',', '.')), fb = parseFloat(b.replace(',', '.'));
+        const ok = !isNaN(fa) && !isNaN(fb);
+        outEl.className = ok ? 'console-out' : 'console-err';
+        outEl.textContent = ok ? 'Резултат (дробно число): ' + Number((fa + fb).toFixed(4)) : 'Грешка: въведи валидни числа!';
+      }
+    }
+
+    function setIfX(v) {
+      document.getElementById('if-slider').value = v;
+      updateIfDemo();
+    }
+
+    function updateIfDemo() {
+      const x = Number(document.getElementById('if-slider')?.value ?? 14);
+      const colon = document.getElementById('chk-colon')?.checked ?? true;
+      const indent = document.getElementById('chk-indent')?.checked ?? true;
+      document.getElementById('if-x-val').textContent = x;
+      document.getElementById('if-code').textContent = 'x = ' + x + '\nif x > 10' + (colon ? ':' : '') + '\n' + (indent ? '    ' : '') + 'print("OK")';
+      const outEl = document.getElementById('if-out');
+      if (!colon) { outEl.className = 'console-err'; outEl.textContent = 'SyntaxError: Липсва двоеточие (:) след условието!'; }
+      else if (!indent) { outEl.className = 'console-err'; outEl.textContent = 'IndentationError: Липсва отстъп пред print("OK")!'; }
+      else if (x > 10) { outEl.className = 'console-out'; outEl.textContent = 'Условието е True (истина) → Изход: OK'; }
+      else { outEl.className = 'warn-box'; outEl.style.marginTop = '10px'; outEl.textContent = 'Условието е False (лъжа) → Нищо не се извежда.'; }
+    }
+
+    function updateGateDemo() {
+      const name = document.getElementById('g-name')?.value ?? '';
+      const pass = document.getElementById('g-pass')?.value ?? '';
+      const outEl = document.getElementById('g-out');
+      if (pass === 'cactus') {
+        outEl.className = 'console-out';
+        outEl.textContent = 'Изход: Здравей ' + name;
+      } else {
+        outEl.className = 'console-err';
+        outEl.textContent = 'Изход: Грешна парола';
+      }
+    }
+
+    const PRESETS = {
+      print: { code: 'print("Здравей свят!")\nprint(45)\nprint("Здравей", "свят!")', inputs: '' },
+      input: { code: 'a = int(input("Цяло число: "))\nb = float(input("Дробно число: "))\nprint("Сбор:", a + b)', inputs: '5\n2.5' },
+      cactus: { code: 'name = input("Име: ")\npassword = input("Парола: ")\n\nif password == "cactus":\n    print("Здравей", name)\nelse:\n    print("Грешна парола")', inputs: 'Елена\ncactus' },
+      even: { code: 'n = int(input("Число: "))\n\nif n % 2 == 0:\n    print("Числото е четно")\nelse:\n    print("Числото е нечетно")', inputs: '8' }
+    };
+    function loadPreset(k, btn) {
+      document.getElementById('sb-code').value = PRESETS[k].code;
+      document.getElementById('sb-inputs').value = PRESETS[k].inputs;
+      document.querySelectorAll('#sb-presets button').forEach(b => {
+        b.className = b.getAttribute('data-preset') === k ? 'btn btn-primary' : 'btn';
+      });
+      runSandbox();
+    }
+
+    function stripCommentSafe(line) {
+      let inS = false, inD = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === "'" && !inD && line[i - 1] !== '\\') inS = !inS;
+        else if (ch === '"' && !inS && line[i - 1] !== '\\') inD = !inD;
+        else if (ch === '#' && !inS && !inD) return line.slice(0, i);
+      }
+      return line;
+    }
+
+    function tokenizePyExpr(expr) {
+      const tokens = [];
+      let i = 0;
+      while (i < expr.length) {
+        const ch = expr[i];
+        if (/\s/.test(ch)) { i++; continue; }
+        if (ch === '"' || ch === "'") {
+          const q = ch; i++; let s = '', closed = false;
+          while (i < expr.length) {
+            if (expr[i] === '\\' && i + 1 < expr.length) {
+              s += expr[i + 1] === 'n' ? '\n' : expr[i + 1]; i += 2; continue;
+            }
+            if (expr[i] === q) { closed = true; i++; break; }
+            s += expr[i++];
+          }
+          if (!closed) throw new Error('Незатворени кавички в текста.');
+          tokens.push({ t: 'STR', v: s });
+          continue;
+        }
+        if (/[0-9]/.test(ch) || (ch === '.' && /[0-9]/.test(expr[i + 1] || ''))) {
+          let num = '', dot = false;
+          while (i < expr.length && (/[0-9]/.test(expr[i]) || (expr[i] === '.' && !dot))) {
+            if (expr[i] === '.') dot = true;
+            num += expr[i++];
+          }
+          tokens.push({ t: 'NUM', v: dot ? parseFloat(num) : parseInt(num, 10), isFloat: dot });
+          continue;
+        }
+        const two = expr.slice(i, i + 2);
+        if (['==', '!=', '<=', '>=', '//', '**'].includes(two)) {
+          tokens.push({ t: 'OP', v: two }); i += 2; continue;
+        }
+        if (['+', '-', '*', '/', '%', '<', '>', '='].includes(ch)) {
+          tokens.push({ t: 'OP', v: ch }); i++; continue;
+        }
+        if (ch === '(' || ch === ')' || ch === ',') {
+          tokens.push({ t: ch, v: ch }); i++; continue;
+        }
+        if (/[A-Za-z_\u0400-\u04FF]/.test(ch)) {
+          let id = '';
+          while (i < expr.length && /[A-Za-z0-9_\u0400-\u04FF]/.test(expr[i])) id += expr[i++];
+          if (id === 'True' || id === 'False') tokens.push({ t: 'BOOL', v: id === 'True' });
+          else if (id === 'and' || id === 'or' || id === 'not') tokens.push({ t: 'OP', v: id });
+          else tokens.push({ t: 'ID', v: id });
+          continue;
+        }
+        throw new Error('Непознат символ "' + ch + '"');
+      }
+      return tokens;
+    }
+
+    function runSandbox() {
+      const lines = document.getElementById('sb-code').value.replace(/\r\n/g, '\n').split('\n');
+      const inputs = document.getElementById('sb-inputs').value.split('\n');
+      let inIdx = 0;
+      const env = {};
+      const logs = [];
+
+      const evalTokens = (tokens) => {
+        let pos = 0;
+        const peek = () => tokens[pos];
+        const next = () => tokens[pos++];
+        const parseOr = () => {
+          let l = parseAnd();
+          while (peek()?.t === 'OP' && peek().v === 'or') { next(); const r = parseAnd(); l = Boolean(l) || Boolean(r); }
+          return l;
+        };
+        const parseAnd = () => {
+          let l = parseNot();
+          while (peek()?.t === 'OP' && peek().v === 'and') { next(); const r = parseNot(); l = Boolean(l) && Boolean(r); }
+          return l;
+        };
+        const parseNot = () => {
+          if (peek()?.t === 'OP' && peek().v === 'not') { next(); return !Boolean(parseNot()); }
+          return parseCmp();
+        };
+        const parseCmp = () => {
+          let l = parseAdd();
+          const ops = ['==', '!=', '<', '>', '<=', '>='];
+          if (peek()?.t === 'OP' && ops.includes(peek().v)) {
+            const op = next().v;
+            const r = parseAdd();
+            if (op === '==') return l === r;
+            if (op === '!=') return l !== r;
+            if (op === '<') return l < r;
+            if (op === '>') return l > r;
+            if (op === '<=') return l <= r;
+            if (op === '>=') return l >= r;
+          }
+          if (peek()?.t === 'OP' && peek().v === '=') throw new Error('За сравнение се използва "==", а не "=".');
+          return l;
+        };
+        const parseAdd = () => {
+          let l = parseMul();
+          while (peek()?.t === 'OP' && (peek().v === '+' || peek().v === '-')) {
+            const op = next().v;
+            const r = parseMul();
+            if (op === '+') {
+              if (typeof l === 'string' && typeof r === 'string') l = l + r;
+              else if (typeof l === 'number' && typeof r === 'number') l = l + r;
+              else throw new Error('Не може да събираш текст и число с "+". Използвай int() или float().');
+            } else {
+              l = Number(l) - Number(r);
+            }
+          }
+          return l;
+        };
+        const parseMul = () => {
+          let l = parseUnary();
+          while (peek()?.t === 'OP' && ['*', '/', '//', '%'].includes(peek().v)) {
+            const op = next().v;
+            const r = parseUnary();
+            if (op === '*') l = l * r;
+            else if (op === '/') l = l / r;
+            else if (op === '//') l = Math.floor(l / r);
+            else l = ((l % r) + r) % r;
+          }
+          return l;
+        };
+        const parseUnary = () => {
+          if (peek()?.t === 'OP' && (peek().v === '-' || peek().v === '+')) {
+            const op = next().v;
+            const v = parseUnary();
+            return op === '-' ? -Number(v) : Number(v);
+          }
+          return parsePrim();
+        };
+        const parsePrim = () => {
+          const tok = peek();
+          if (!tok) throw new Error('Очаквана стойност.');
+          if (tok.t === 'NUM' || tok.t === 'STR' || tok.t === 'BOOL') { next(); return tok.v; }
+          if (tok.t === '(') {
+            next();
+            const val = parseOr();
+            if (peek()?.t !== ')') throw new Error('Липсва ")".');
+            next();
+            return val;
+          }
+          if (tok.t === 'ID') {
+            const name = next().v;
+            if (peek()?.t === '(') {
+              next();
+              const args = [];
+              if (peek()?.t !== ')') {
+                args.push(parseOr());
+                while (peek()?.t === ',') { next(); if (peek()?.t === ')') break; args.push(parseOr()); }
+              }
+              if (peek()?.t !== ')') throw new Error('Липсва ")" след ' + name + '().');
+              next();
+              if (name === 'input') {
+                const pTxt = args.length ? String(args[0]) : '';
+                const v = inputs[inIdx++] ?? '';
+                logs.push({ t: 'in', v: pTxt + v });
+                return v;
+              }
+              if (name === 'int') {
+                const n = parseInt(String(args[0]).trim(), 10);
+                if (!/^[+-]?\d+$/.test(String(args[0]).trim())) throw new Error('int() не може да преобразува "' + args[0] + '"');
+                return n;
+              }
+              if (name === 'float') {
+                const n = parseFloat(String(args[0]).trim().replace(',', '.'));
+                if (isNaN(n)) throw new Error('float() не може да преобразува "' + args[0] + '"');
+                return n;
+              }
+              if (name === 'str') return String(args[0]);
+              if (name === 'abs') return Math.abs(Number(args[0]));
+              if (name === 'len') return String(args[0]).length;
+              throw new Error('Непозната функция "' + name + '()"');
+            }
+            if (!Object.prototype.hasOwnProperty.call(env, name)) throw new Error('Променливата "' + name + '" не е дефинирана.');
+            return env[name];
+          }
+          throw new Error('Неочакван елемент.');
+        };
+        return parseOr();
+      };
+
+      const evalSimple = (expr) => evalTokens(tokenizePyExpr(expr));
+
+      try {
+        const parsed = lines.map((raw, idx) => ({
+          line: idx + 1,
+          indent: raw.replace(/\t/g, '    ').match(/^ */)[0].length,
+          text: stripCommentSafe(raw).trim()
+        })).filter(l => l.text !== '');
+
+        const execBlock = (start, end, indent) => {
+          let k = start;
+          while (k < end) {
+            const cur = parsed[k];
+            if (cur.indent !== indent) throw new Error('Грешен отстъп на ред ' + cur.line);
+            if (/^if\b/.test(cur.text)) {
+              if (!cur.text.endsWith(':')) throw new Error('Липсва ":" след if на ред ' + cur.line);
+              let matched = Boolean(evalSimple(cur.text.slice(2, -1)));
+              const next = parsed[k + 1];
+              if (!next || next.indent <= indent) throw new Error('Липсва отстъп след if на ред ' + cur.line);
+              const bInd = next.indent;
+              let scan = k + 1;
+              while (scan < end && parsed[scan].indent >= bInd) scan++;
+              if (matched) execBlock(k + 1, scan, bInd);
+              let cursor = scan;
+              while (cursor < end && parsed[cursor].indent === indent) {
+                const br = parsed[cursor];
+                if (/^elif\b/.test(br.text)) {
+                  if (!br.text.endsWith(':')) throw new Error('Липсва ":" след elif на ред ' + br.line);
+                  const eNext = parsed[cursor + 1];
+                  if (!eNext || eNext.indent <= indent) throw new Error('Липсва отстъп след elif на ред ' + br.line);
+                  const eInd = eNext.indent;
+                  let eEnd = cursor + 1;
+                  while (eEnd < end && parsed[eEnd].indent >= eInd) eEnd++;
+                  if (!matched && evalSimple(br.text.slice(4, -1))) { execBlock(cursor + 1, eEnd, eInd); matched = true; }
+                  cursor = eEnd;
+                } else if (/^else\s*:/.test(br.text)) {
+                  const eNext = parsed[cursor + 1];
+                  if (!eNext || eNext.indent <= indent) throw new Error('Липсва отстъп след else на ред ' + br.line);
+                  const eInd = eNext.indent;
+                  let eEnd = cursor + 1;
+                  while (eEnd < end && parsed[eEnd].indent >= eInd) eEnd++;
+                  if (!matched) { execBlock(cursor + 1, eEnd, eInd); matched = true; }
+                  cursor = eEnd;
+                  break;
+                } else break;
+              }
+              k = cursor;
+            } else if (/^print\s*\(/.test(cur.text) && cur.text.endsWith(')')) {
+              const inner = cur.text.slice(cur.text.indexOf('(') + 1, -1).trim();
+              if (inner === '') {
+                logs.push({ t: 'out', v: '' });
+              } else {
+                const toks = tokenizePyExpr(inner);
+                const argGroups = [];
+                let grp = [], depth = 0;
+                for (const tk of toks) {
+                  if (tk.t === '(') depth++;
+                  else if (tk.t === ')') depth--;
+                  if (tk.t === ',' && depth === 0) { argGroups.push(grp); grp = []; }
+                  else grp.push(tk);
+                }
+                if (grp.length) argGroups.push(grp);
+                const rendered = argGroups.map(g => {
+                  const v = evalTokens(g);
+                  if (v === true) return 'True';
+                  if (v === false) return 'False';
+                  return String(v);
+                });
+                logs.push({ t: 'out', v: rendered.join(' ') });
+              }
+              k++;
+            } else {
+              // Assignment outside quotes
+              let inS = false, inD = false, depth = 0, eqIdx = -1;
+              for (let i = 0; i < cur.text.length; i++) {
+                const ch = cur.text[i];
+                if (ch === "'" && !inD) inS = !inS;
+                else if (ch === '"' && !inS) inD = !inD;
+                else if (!inS && !inD) {
+                  if (ch === '(') depth++;
+                  else if (ch === ')') depth--;
+                  else if (ch === '=' && depth === 0 && !['=','!','<','>'].includes(cur.text[i-1]) && cur.text[i+1] !== '=') {
+                    eqIdx = i; break;
+                  }
+                }
+              }
+              if (eqIdx > 0) {
+                const name = cur.text.slice(0, eqIdx).trim();
+                env[name] = evalSimple(cur.text.slice(eqIdx + 1));
+              } else {
+                evalSimple(cur.text);
+              }
+              k++;
+            }
+          }
+        };
+        if (parsed.length) execBlock(0, parsed.length, parsed[0].indent);
+        document.getElementById('sb-output').innerHTML = logs.map(l =>
+          '<div style="padding:4px 8px;margin-bottom:4px;border-radius:6px;background:' + (l.t === 'in' ? '#e2e8f0' : '#dcfce7') + ';">' + (l.t === 'in' ? 'вход › ' : 'изход › ') + l.v + '</div>'
+        ).join('') || '<span style="color:#64748b">Няма изход.</span>';
+      } catch (err) {
+        document.getElementById('sb-output').innerHTML = '<div class="console-err">Грешка: ' + err.message + '</div>';
+      }
+      document.getElementById('sb-vars').innerHTML = Object.entries(env).map(([k, v]) =>
+        '<div><strong>' + k + '</strong> = ' + JSON.stringify(v) + '</div>'
+      ).join('') || 'Няма променливи.';
+    }
+
+    function renderQuiz() {
+      const box = document.getElementById('quiz-container');
+      box.innerHTML = QUIZ.map((q, qi) =>
+        '<div class="box">' +
+          '<div class="meta">Въпрос ' + (qi + 1) + '</div>' +
+          '<p style="font-weight:700;margin:6px 0 10px;">' + q.question + '</p>' +
+          (q.codeSnippet ? '<div class="code-block" style="margin-bottom:10px;font-size:12px;">' + q.codeSnippet + '</div>' : '') +
+          q.options.map((o, oi) =>
+            '<button class="quiz-opt" id="q-' + qi + '-' + oi + '" onclick="pickQuiz(' + qi + ', ' + oi + ')">' + o + '</button>'
+          ).join('') +
+          '<div id="q-exp-' + qi + '" style="font-size:12px;margin-top:6px;"></div>' +
+        '</div>'
+      ).join('');
+    }
+    function pickQuiz(qi, oi) {
+      quizPicked[qi] = oi;
+      const q = QUIZ[qi];
+      q.options.forEach((_, idx) => {
+        const el = document.getElementById('q-' + qi + '-' + idx);
+        el.className = 'quiz-opt ' + (idx === q.correctIndex ? 'ok' : (idx === oi ? 'bad' : ''));
+      });
+      document.getElementById('q-exp-' + qi).textContent = (oi === q.correctIndex ? 'Вярно! ' : 'Обяснение: ') + q.explanation;
+      const score = QUIZ.filter((item, idx) => quizPicked[idx] === item.correctIndex).length;
+      document.getElementById('quiz-score').textContent = 'Резултат: ' + score + ' / ' + QUIZ.length;
+    }
+
+    renderSlides();
+    runSandbox();
+    renderQuiz();
+  </script>
+</body>
+</html>
